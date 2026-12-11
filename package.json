@@ -1,0 +1,10 @@
+{
+  "name": "hermes-coding-e2e-csv-count",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hermes Agent validation fixture: count CSV values by column",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "csv-parse": "6.1.0" }
+}
