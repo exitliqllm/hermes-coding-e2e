@@ -38,3 +38,12 @@ test('ignores a UTF-8 BOM on the first header', () => {
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), [{ value: 'Paris', count: 2 }]);
 });
+
+test('preserves U+FEFF in CSV values after stripping a leading BOM', () => {
+  const result = run('city', '\uFEFF"city",score\r\nParis,1\r\n\uFEFFParis,2\r\nParis,3\r\n');
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), [
+    { value: 'Paris', count: 2 },
+    { value: '\uFEFFParis', count: 1 },
+  ]);
+});
