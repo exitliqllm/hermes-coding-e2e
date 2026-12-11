@@ -8,6 +8,7 @@ if (!column || extra.length) {
 } else {
   try {
     const [header = [], ...rows] = parse(readFileSync(0, 'utf8'), {
+      bom: true,
       skip_empty_lines: true,
     });
     const index = header.indexOf(column);
