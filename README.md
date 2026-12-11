@@ -19,4 +19,4 @@ printf 'city,score\nParis,1\nRome,2\nParis,3\n' | node csv-count.js city
 [{"value":"Paris","count":2},{"value":"Rome","count":1}]
 ```
 
-Column names match exactly. Values appear in first-seen order and empty values count as distinct values. Invalid CSV or an unknown column produces an error and a nonzero exit status.
+An optional UTF-8 byte order mark at the start of the input is ignored. Column names match exactly. Values appear in first-seen order and empty values count as distinct values. Invalid CSV or an unknown column produces an error and a nonzero exit status.
